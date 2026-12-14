@@ -5,6 +5,12 @@ import { ClientEnv } from "./ClientEnv";
 // import cycle; Api.ts re-exports both for its existing importers.
 
 export function getApiBase() {
+  const apiDomain = process.env.API_DOMAIN;
+
+  if (apiDomain) {
+    return `https://${apiDomain}`;
+  }
+
   const domainname = getAudience();
 
   if (domainname === "localhost") {
